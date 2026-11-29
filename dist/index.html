@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal chocolate reviews and flavour-led discovery, without pretension.">
+  <title>A Couple of Squares — Chocolate reviews</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header shell"><a class="wordmark" href="index.html">A Couple <i>of</i> Squares</a><nav aria-label="Main navigation"><a class="active" href="index.html">The chocolate shelf</a><a href="about.html">About</a></nav></header>
+  <main>
+    <section class="hero shell">
+      <p class="eyebrow">An ongoing, highly personal tasting project</p>
+      <h1>Finding my favourite chocolate, <em>one bar at a time.</em></h1>
+      <p class="standfirst">Not a hunt for the world’s “best” bar. Just a more attentive way to eat chocolate—and a friendly catalogue to help you find flavours you might enjoy too.</p>
+      <a class="text-link" href="#catalogue">Browse the chocolate shelf</a>
+    </section>
+    <section class="discovery shell" aria-labelledby="discover-title">
+      <div class="section-copy"><p class="eyebrow">Find your flavour</p><h2 id="discover-title">Start with what sounds good</h2><p>Choose one or more parts of the wheel. We’ll show bars where those flavours take the lead.</p><div id="flavour-info" class="flavour-info" aria-live="polite"><strong>Choose a flavour</strong><span>Select a segment to learn more and filter the shelf.</span></div><button id="clear-wheel" class="quiet-button" type="button" hidden>Clear flavour choices</button></div>
+      <div id="main-wheel" class="main-wheel"></div>
+    </section>
+    <section id="catalogue" class="catalogue shell" aria-labelledby="catalogue-title">
+      <div class="catalogue-heading"><div><p class="eyebrow">The chocolate shelf</p><h2 id="catalogue-title">Reviewed bars</h2></div><p id="result-count" class="result-count" aria-live="polite"></p></div>
+      <form id="filters" class="filters" role="search">
+        <label class="search-field"><span>Search</span><input id="search" type="search" placeholder="Chocolate or brand…"></label>
+        <label><span>Type</span><select id="type"><option value="">All types</option></select></label>
+        <label><span>Primary flavour</span><select id="primary"><option value="">All flavours</option></select></label>
+        <label><span>Secondary flavour</span><select id="secondary"><option value="">All flavours</option></select></label>
+        <label><span>Cocoa</span><select id="cocoa"><option value="">Any percentage</option><option value="0-49">Under 50%</option><option value="50-69">50–69%</option><option value="70-100">70% and above</option></select></label>
+        <label><span>Price</span><select id="price"><option value="">Any price</option><option value="0-2.5">Up to £2.50</option><option value="2.5-4">£2.50–£4</option><option value="4-999">Over £4</option></select></label>
+        <label><span>Buy again</span><select id="buy-again"><option value="">Either</option><option value="true">Yes</option><option value="false">No</option></select></label>
+        <label class="sort-field"><span>Sort by</span><select id="sort"><option value="deliciousness">Deliciousness</option><option value="technical">Technical rating</option><option value="price">Price: low first</option><option value="unitPrice">Price per 100g</option><option value="cocoa">Cocoa percentage</option><option value="recent">Most recently reviewed</option><option value="alphabetical">Alphabetical</option></select></label>
+        <button id="reset" class="quiet-button reset-button" type="reset">Reset all filters</button>
+      </form>
+      <div id="chocolate-list" class="chocolate-list"></div>
+      <div id="empty" class="empty-state" hidden><p class="eyebrow">Nothing on this shelf</p><h3>No chocolates match those choices.</h3><p>Try another flavour or clear the filters to see everything.</p><button class="button" type="button">Show all chocolates</button></div>
+    </section>
+    <section class="philosophy shell"><div><p class="eyebrow">Two different questions</p><h2>Well made isn’t always the same as delicious.</h2></div><div class="philosophy-copy"><p><strong>Technical rating</strong> considers texture, snap, melt, flavour balance and execution.</p><p><strong>Deliciousness</strong> asks one much simpler question: how much do I personally enjoy eating it?</p><p>Neither is a laboratory result. Price, complexity and cocoa percentage do not earn automatic points.</p></div></section>
+  </main>
+  <dialog id="review-dialog"><div id="review-content"></div><button class="dialog-close" type="button" aria-label="Close review">Close</button></dialog>
+  <footer><div class="shell footer-inner"><p class="wordmark">A Couple <i>of</i> Squares</p><p>Chocolate appreciation, without the pretension.</p></div></footer>
+</body>
+</html>
