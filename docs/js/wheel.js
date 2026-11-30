@@ -30,7 +30,8 @@ export function createFlavourWheel({ interactive = false, selected = [], onToggl
     const end = start + angle - 0.03;
     const score = hasScores ? Math.max(0, Math.min(5, Number(intensities[flavour.name] ?? intensities[flavour.name.toLowerCase()] ?? 0))) : null;
     const highlighted = !hasScores && (flavour.name === primary || flavour.name === secondary);
-    const radius = interactive ? max : hasScores ? max * score / 5 : highlighted ? max : max * 0.2;
+    const qualitativeRadius = flavour.name === primary ? max : flavour.name === secondary ? max * 0.68 : max * 0.2;
+    const radius = interactive ? max : hasScores ? max * score / 5 : qualitativeRadius;
     const path = document.createElementNS(NS, 'path');
     path.setAttribute('d', segmentPath(centre, centre, 8, Math.max(10, radius), start, end));
     path.setAttribute('fill', flavour.colour);
