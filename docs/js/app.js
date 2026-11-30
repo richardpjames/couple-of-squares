@@ -69,7 +69,12 @@ function openReview(c) {
   $('#detail-wheel').append(createFlavourWheel({ intensities: c.flavours, primary: c.primaryFlavour, secondary: c.secondaryFlavour, size: 260 }));
   const dialog = $('#review-dialog'); dialog.showModal(); history.replaceState(null, '', `#review=${c.id}`);
 }
-function resetAll() { $('#filters').reset(); state.wheel.clear(); renderWheel(); render(); }
+function resetAll() {
+  HTMLFormElement.prototype.reset.call($('#filters'));
+  state.wheel.clear();
+  renderWheel();
+  render();
+}
 
 async function init() {
   try {
@@ -84,7 +89,7 @@ async function init() {
   }
   catch (error) { $('#chocolate-list').innerHTML = `<p class="load-error">The chocolate shelf could not be loaded. Please try refreshing the page.</p>`; return; }
   populateControls(); renderWheel(); render();
-  $('#filters').addEventListener('input', render); $('#filters').addEventListener('reset', event => { event.preventDefault(); resetAll(); });
+  $('#filters').addEventListener('input', render); $('#reset-filters').addEventListener('click', resetAll);
   $('#clear-wheel').addEventListener('click', () => { state.wheel.clear(); renderWheel(); render(); }); $('#empty button').addEventListener('click', resetAll);
   $('#review-dialog').querySelector('.dialog-close').addEventListener('click', () => $('#review-dialog').close());
   $('#review-dialog').addEventListener('close', () => history.replaceState(null, '', location.pathname));
