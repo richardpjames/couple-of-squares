@@ -12,3 +12,5 @@
 .about-copy{max-width:none;margin-left:0;width:100%}
 .dialog-close{position:sticky;z-index:4;top:14px;bottom:auto;float:right;display:grid;place-items:center;width:42px;height:42px;margin:14px 14px -56px 0;padding:0;border:1px solid var(--brown);background:var(--paper);font:400 1.7rem/1 var(--serif);cursor:pointer}.dialog-close:hover{background:var(--brown);color:var(--paper)}.dialog-close:focus-visible{outline:3px solid var(--cocoa);outline-offset:3px}
 body.review-open{overflow:hidden}#review-dialog{overflow-y:auto;overscroll-behavior:contain}
+.standalone-review{padding-block:75px 110px}.standalone-review .review{padding:0}.standalone-review .review h1{font:500 clamp(2.6rem,6vw,5rem)/.95 var(--serif);letter-spacing:-.04em;margin:0 0 25px;max-width:800px}.standalone-review .review-layout aside{align-self:start}.standalone-review #detail-wheel{max-width:360px;margin-inline:auto}
+@media(max-width:560px){.standalone-review{padding-block:55px 75px}.standalone-review .review{padding:0}}

@@ -7,7 +7,8 @@ A lightweight, responsive chocolate review and discovery site built with vanilla
 The JSON data is loaded with `fetch`, so serve the site over HTTP rather than opening `index.html` directly:
 
 ```powershell
-npx serve docs
+npm run build
+npm run serve
 ```
 
 Open the local address printed in the terminal, usually `http://localhost:3000`.
@@ -38,15 +39,13 @@ Images appear in both catalogue cards and popup reviews. If `image` is `null`, o
 
 ## Deployment
 
-The website is published through GitHub Pages directly from the `docs` directory on the `main` branch. No build command or custom GitHub Actions workflow is required.
+The website is built and published by GitHub Actions whenever a change is pushed to `main`. The editable source remains in `docs`; the build creates a disposable `_site` directory containing the site plus crawlable review pages, `sitemap.xml` and `robots.txt`.
 
 Configure the repository's Pages settings as follows:
 
-- **Source:** Deploy from a branch
-- **Branch:** `main`
-- **Folder:** `/docs`
+- **Source:** GitHub Actions
 
-Changes are deployed automatically after they are committed and pushed to `main`. The `docs/.nojekyll` file tells GitHub Pages to serve the static files without Jekyll processing. The custom domain is configured in `docs/CNAME`.
+Changes are deployed automatically after they are committed and pushed to `main`. Deployment progress appears in the repository's **Actions** tab. The custom domain is configured in `docs/CNAME` and is included in the generated artifact.
 
 ## Structure
 
@@ -56,11 +55,14 @@ Changes are deployed automatically after they are committed and pushed to `main`
 - `docs/js/flavours.js` — central flavour category definitions
 - `docs/js/wheel.js` — reusable SVG flavour wheel generator
 - `docs/js/app.js` — catalogue loading, filtering, sorting and review views
+- `docs/js/review-page.js` — flavour wheel enhancement for standalone review pages
 - `docs/js/analytics.js` — consent-controlled Google Analytics setup
 - `docs/data/chocolates/index.json` — list of chocolate review files
 - `docs/data/chocolates/*.json` — one review per file
 - `docs/CNAME` — custom domain used by GitHub Pages
 - `docs/.nojekyll` — disables Jekyll processing
+- `scripts/build.mjs` — generates review pages and search-engine files in `_site`
+- `.github/workflows/deploy.yml` — builds and publishes the site to GitHub Pages
 
 ## Analytics
 

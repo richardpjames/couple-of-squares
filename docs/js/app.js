@@ -48,14 +48,19 @@ function card(c) {
   const cardImage = c.image
     ? `<img src="${c.image}" alt="" loading="lazy"><span class="bar-fallback" hidden>${fallbackLabel}</span>`
     : `<span>${fallbackLabel}</span>`;
-  article.innerHTML = `<button class="card-hit" type="button" aria-label="Read review of ${c.name}"></button><div class="bar-art${c.image ? ' bar-art--photo' : ''}" aria-hidden="true">${cardImage}</div><div class="card-body"><p class="brand">${c.brand}</p><h3>${c.name}</h3><div class="flavour-tags"><span style="--tag:${flavourByName(c.primaryFlavour)?.colour}">${c.primaryFlavour ?? 'Flavour pending'}</span>${c.secondaryFlavour ? `<span style="--tag:${flavourByName(c.secondaryFlavour)?.colour}">${c.secondaryFlavour}</span>` : ''}</div><dl class="card-facts"><div><dt>Type</dt><dd>${valueOr(c.type)}</dd></div><div><dt>Price</dt><dd>${money(c.price)}${c.weight ? ` · ${c.weight}g` : ''}</dd></div></dl><div class="ratings"><div class="rating rating--hero"><span>Deliciousness</span>${rating(c.deliciousness)}</div><div class="rating"><span>Technical</span>${rating(c.technicalRating)}</div></div><p class="buy-again ${c.wouldBuyAgain ? 'yes' : 'no'}">${c.wouldBuyAgain ? 'Would buy again' : 'Wouldn’t buy again'}</p><span class="read-review">Read the review</span></div>`;
+  article.innerHTML = `<a class="card-hit" href="reviews/${c.id}/" aria-label="Read review of ${c.name}"></a><div class="bar-art${c.image ? ' bar-art--photo' : ''}" aria-hidden="true">${cardImage}</div><div class="card-body"><p class="brand">${c.brand}</p><h3>${c.name}</h3><div class="flavour-tags"><span style="--tag:${flavourByName(c.primaryFlavour)?.colour}">${c.primaryFlavour ?? 'Flavour pending'}</span>${c.secondaryFlavour ? `<span style="--tag:${flavourByName(c.secondaryFlavour)?.colour}">${c.secondaryFlavour}</span>` : ''}</div><dl class="card-facts"><div><dt>Type</dt><dd>${valueOr(c.type)}</dd></div><div><dt>Price</dt><dd>${money(c.price)}${c.weight ? ` · ${c.weight}g` : ''}</dd></div></dl><div class="ratings"><div class="rating rating--hero"><span>Deliciousness</span>${rating(c.deliciousness)}</div><div class="rating"><span>Technical</span>${rating(c.technicalRating)}</div></div><p class="buy-again ${c.wouldBuyAgain ? 'yes' : 'no'}">${c.wouldBuyAgain ? 'Would buy again' : 'Wouldn’t buy again'}</p><span class="read-review">Read the review</span></div>`;
   const image = article.querySelector('.bar-art img');
   image?.addEventListener('error', () => {
     article.querySelector('.bar-fallback').hidden = false;
     article.querySelector('.bar-art').classList.remove('bar-art--photo');
     image.remove();
   });
-  article.querySelector('button').addEventListener('click', () => openReview(c)); return article;
+  article.querySelector('.card-hit').addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openReview(c);
+  });
+  return article;
 }
 function render() {
   const items = sorted(filtered()), list = $('#chocolate-list'); list.replaceChildren(...items.map(card));
