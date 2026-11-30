@@ -38,4 +38,9 @@ Publish the contents of `dist` from a Pages branch or configure a GitHub Actions
 - `dist/js/flavours.js` — central flavour category definitions
 - `dist/js/wheel.js` — reusable SVG flavour wheel generator
 - `dist/js/app.js` — catalogue loading, filtering, sorting and review views
+- `dist/js/analytics.js` — consent-controlled Google Analytics setup
 - `dist/data/chocolates.json` — single review data source
+
+## Analytics
+
+Google Analytics 4 is configured with Measurement ID `G-R1TFN37KEJ`. Visitors are asked before Analytics is loaded, and their choice is stored locally in the browser under `acs-analytics-consent`.
