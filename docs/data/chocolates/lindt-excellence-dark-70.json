@@ -1,0 +1,24 @@
+{
+  "id": "lindt-excellence-dark-70",
+  "name": "Lindt Excellence Dark 70%",
+  "brand": "Lindt",
+  "type": "Dark",
+  "cocoaPercentage": 70,
+  "origin": null,
+  "milkSolids": null,
+  "price": 3.5,
+  "weight": 100,
+  "primaryFlavour": "Cocoa",
+  "secondaryFlavour": "Fruity",
+  "technicalRating": 8,
+  "deliciousness": 7,
+  "flavours": null,
+  "wouldBuyAgain": true,
+  "review": [
+    "A very enjoyable dark chocolate that I prefer to many others I have tried. It has a nice snap and an attractive sheen, with a good cocoa flavour that never becomes too bitter.",
+    "The fruitier notes are what I particularly like about this bar. It is also readily and easily available, making it a dependable dark chocolate that I would happily buy again."
+  ],
+  "image": "images/chocolates/lindt-excellence-dark-70.jpg",
+  "productUrl": null,
+  "dateReviewed": null
+}

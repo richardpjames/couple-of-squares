@@ -10,15 +10,15 @@
   "weight": 100,
   "primaryFlavour": "Dairy",
   "secondaryFlavour": "Cocoa",
-  "technicalRating": null,
-  "deliciousness": null,
+  "technicalRating": 7,
+  "deliciousness": 8,
   "flavours": null,
   "wouldBuyAgain": true,
   "review": [
     "A surprisingly creamy dark milk chocolate with a lovely dairy flavour and straightforward cocoa notes. Despite its higher cocoa percentage, I find it creamier than Cadbury Dairy Milk. It has a satisfying snap and melts beautifully without the slightly slimy mouthfeel I associate with Dairy Milk.",
     "For a supermarket chocolate chosen largely at random, this is an excellent discovery. Affordable, accessible and something I actively look forward to eating. This is currently my benchmark chocolate."
   ],
-  "image": null,
+  "image": "images/chocolates/tesco-finest-48-dark-milk.jpg",
   "productUrl": null,
   "dateReviewed": null
 }

@@ -10,15 +10,15 @@
   "weight": null,
   "primaryFlavour": "Earthy",
   "secondaryFlavour": "Fruity",
-  "technicalRating": null,
-  "deliciousness": null,
+  "technicalRating": 8,
+  "deliciousness": 5,
   "flavours": null,
   "wouldBuyAgain": false,
   "review": [
     "A considerably more complex chocolate than the Tesco dark milk bar. I detect tobacco and smoke, followed by something reminiscent of raisins. Imagine eating a bar of Fruit and Nut and then washing it down with a glass of Laphroaig. It melts nicely but somehow leaves my mouth feeling slightly drier.",
     "An interesting chocolate that I like but don't love. Unfortunately for M&S, complexity and interest are not the same as deliciousness. I prefer a more straightforward cocoa flavour with dairy and caramel notes. An interesting discovery, but not my new favourite."
   ],
-  "image": null,
+  "image": "images/chocolates/ms-collection-single-origin-54-dark-milk.jpg",
   "productUrl": null,
   "dateReviewed": null
 }

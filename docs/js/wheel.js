@@ -56,6 +56,25 @@ export function createFlavourWheel({ interactive = false, selected = [], onToggl
   });
   wrap.append(svg);
   if (!interactive) {
+    const legend = document.createElement('ul');
+    legend.className = 'wheel-legend';
+    const legendItems = hasScores
+      ? FLAVOURS.map(flavour => ({
+          flavour,
+          label: `${Math.max(0, Math.min(5, Number(intensities[flavour.name] ?? intensities[flavour.name.toLowerCase()] ?? 0)))}/5`
+        }))
+      : [
+          primary && { flavour: FLAVOURS.find(flavour => flavour.name === primary), label: 'Primary' },
+          secondary && { flavour: FLAVOURS.find(flavour => flavour.name === secondary), label: 'Secondary' }
+        ].filter(item => item?.flavour);
+
+    legendItems.forEach(({ flavour, label }) => {
+      const item = document.createElement('li');
+      item.innerHTML = `<span class="wheel-key" style="--key-colour:${flavour.colour}" aria-hidden="true"></span><strong>${flavour.name}</strong><span>${label}</span>`;
+      legend.append(item);
+    });
+    wrap.append(legend);
+
     const note = document.createElement('p'); note.className = 'wheel-note';
     note.textContent = hasScores ? 'Intensity profile · 0 not detected to 5 dominant' : 'Qualitative profile · intensity scores not yet recorded';
     wrap.append(note);

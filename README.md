@@ -26,6 +26,16 @@ Flavour names must be one of: `Dairy`, `Caramel`, `Nutty`, `Roasted`, `Earthy`, 
 
 Ratings and unknown product specifications should remain `null` until assessed. Price per 100g is calculated automatically when both `price` and `weight` are present.
 
+### Product images
+
+Store chocolate photographs in `docs/images/chocolates/` and set the review's `image` value to the corresponding path relative to `docs/index.html`:
+
+```json
+"image": "images/chocolates/lindt-excellence-dark-70.jpg"
+```
+
+Images appear in both catalogue cards and popup reviews. If `image` is `null`, omitted or cannot be loaded, the catalogue uses the existing chocolate-bar placeholder instead. Use descriptive, URL-friendly filenames and optimise photographs for the web before committing them.
+
 ## Deployment
 
 The website is published through GitHub Pages directly from the `docs` directory on the `main` branch. No build command or custom GitHub Actions workflow is required.

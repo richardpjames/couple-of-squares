@@ -1,0 +1,24 @@
+{
+  "id": "ms-collection-46-dominican-republic-milk",
+  "name": "M&S Collection 46% Dominican Republic Milk",
+  "brand": "M&S",
+  "type": "Milk",
+  "cocoaPercentage": 46,
+  "origin": "Dominican Republic",
+  "milkSolids": null,
+  "price": 3,
+  "weight": 100,
+  "primaryFlavour": "Cocoa",
+  "secondaryFlavour": "Dairy",
+  "technicalRating": 7,
+  "deliciousness": 9,
+  "flavours": null,
+  "wouldBuyAgain": true,
+  "review": [
+    "A very smooth and creamy milk chocolate with a straightforward cocoa flavour. It reminds me of the Tesco dark milk bar, but with the cocoa turned up just a little more.",
+    "It may be slightly less interesting than some of the more complex chocolates I have tried, but it is wonderfully easy to eat and very moreish. A great everyday choice that I would happily buy again."
+  ],
+  "image": "images/chocolates/ms-collection-46-dominican-republic-milk.jpg",
+  "productUrl": null,
+  "dateReviewed": null
+}
