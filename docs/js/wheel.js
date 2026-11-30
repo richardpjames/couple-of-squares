@@ -47,13 +47,38 @@ export function createFlavourWheel({ interactive = false, selected = [], onToggl
     path.append(title); svg.append(path);
 
     if (interactive) {
-      const labelPoint = point(centre, centre, 103, start + angle / 2);
+      const labelPoint = point(centre, centre, 99, start + angle / 2);
       const text = document.createElementNS(NS, 'text');
-      text.setAttribute('x', labelPoint.x); text.setAttribute('y', labelPoint.y);
+      text.setAttribute('x', labelPoint.x); text.setAttribute('y', labelPoint.y - 3);
       text.setAttribute('text-anchor', 'middle'); text.setAttribute('dominant-baseline', 'middle');
-      text.textContent = flavour.name; svg.append(text);
+      text.setAttribute('class', `wheel-label${['Cocoa', 'Roasted', 'Earthy'].includes(flavour.name) ? ' wheel-label--light' : ''}`);
+      const name = document.createElementNS(NS, 'tspan');
+      name.setAttribute('x', labelPoint.x); name.setAttribute('class', 'wheel-label__name');
+      name.textContent = flavour.name;
+      const cue = document.createElementNS(NS, 'tspan');
+      cue.setAttribute('x', labelPoint.x); cue.setAttribute('dy', '11'); cue.setAttribute('class', 'wheel-label__cue');
+      cue.textContent = flavour.examples.split(',')[0];
+      text.append(name, cue); svg.append(text);
     }
   });
+
+  if (interactive) {
+    const outline = document.createElementNS(NS, 'circle');
+    outline.setAttribute('cx', centre); outline.setAttribute('cy', centre); outline.setAttribute('r', max + 2);
+    outline.setAttribute('class', 'wheel-outline'); svg.append(outline);
+
+    const centreDisc = document.createElementNS(NS, 'circle');
+    centreDisc.setAttribute('cx', centre); centreDisc.setAttribute('cy', centre); centreDisc.setAttribute('r', 22);
+    centreDisc.setAttribute('class', 'wheel-centre'); svg.append(centreDisc);
+    const centreLabel = document.createElementNS(NS, 'text');
+    centreLabel.setAttribute('x', centre); centreLabel.setAttribute('y', centre - 2);
+    centreLabel.setAttribute('text-anchor', 'middle'); centreLabel.setAttribute('class', 'wheel-centre-label');
+    const centreTop = document.createElementNS(NS, 'tspan');
+    centreTop.setAttribute('x', centre); centreTop.textContent = 'FIND';
+    const centreBottom = document.createElementNS(NS, 'tspan');
+    centreBottom.setAttribute('x', centre); centreBottom.setAttribute('dy', '8'); centreBottom.textContent = 'YOURS';
+    centreLabel.append(centreTop, centreBottom); svg.append(centreLabel);
+  }
   wrap.append(svg);
   if (!interactive) {
     const legend = document.createElement('ul');

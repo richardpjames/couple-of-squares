@@ -7,7 +7,7 @@
   "origin": "Dominican Republic",
   "milkSolids": null,
   "price": 3,
-  "weight": null,
+  "weight": 100,
   "primaryFlavour": "Earthy",
   "secondaryFlavour": "Fruity",
   "technicalRating": 8,
