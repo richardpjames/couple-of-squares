@@ -67,7 +67,10 @@ function openReview(c) {
   $('#review-content').innerHTML = `<article class="review"><header><p class="eyebrow">${c.brand} · ${valueOr(c.type)}</p><h2>${c.name}</h2><div class="review-tags"><span>${c.primaryFlavour ?? 'Profile pending'}</span><span>${c.secondaryFlavour ?? ''}</span></div></header><div class="review-layout"><div class="review-prose">${reviewImage}${(c.review ?? []).map(p => `<p>${p}</p>`).join('') || '<p>Review coming soon.</p>'}<p class="verdict"><strong>${c.wouldBuyAgain ? 'Yes, I would buy this again.' : 'No, I wouldn’t buy this again.'}</strong></p>${c.productUrl ? `<a class="button" href="${c.productUrl}" rel="noopener noreferrer" target="_blank">Visit retailer</a>` : ''}</div><aside><div id="detail-wheel"></div><div class="detail-ratings"><div class="rating rating--hero"><span>Deliciousness</span>${rating(c.deliciousness)}</div><div class="rating"><span>Technical</span>${rating(c.technicalRating)}</div></div><dl class="detail-facts"><div><dt>Cocoa</dt><dd>${c.cocoaPercentage != null ? `${c.cocoaPercentage}%` : 'Not recorded'}</dd></div><div><dt>Origin</dt><dd>${valueOr(c.origin)}</dd></div><div><dt>Price / weight</dt><dd>${money(c.price)}${c.weight ? ` / ${c.weight}g` : ''}</dd></div><div><dt>Price per 100g</dt><dd>${unit}</dd></div><div><dt>Milk solids</dt><dd>${c.milkSolids != null ? `${c.milkSolids}%` : 'Not recorded'}</dd></div></dl></aside></div></article>`;
   $('#review-content .review-image img')?.addEventListener('error', event => event.currentTarget.closest('figure').remove());
   $('#detail-wheel').append(createFlavourWheel({ intensities: c.flavours, primary: c.primaryFlavour, secondary: c.secondaryFlavour, size: 260 }));
-  const dialog = $('#review-dialog'); dialog.showModal(); history.replaceState(null, '', `#review=${c.id}`);
+  const dialog = $('#review-dialog');
+  dialog.showModal();
+  document.body.classList.add('review-open');
+  history.replaceState(null, '', `#review=${c.id}`);
 }
 function resetAll() {
   HTMLFormElement.prototype.reset.call($('#filters'));
@@ -92,7 +95,10 @@ async function init() {
   $('#filters').addEventListener('input', render); $('#reset-filters').addEventListener('click', resetAll);
   $('#clear-wheel').addEventListener('click', () => { state.wheel.clear(); renderWheel(); render(); }); $('#empty button').addEventListener('click', resetAll);
   $('#review-dialog').querySelector('.dialog-close').addEventListener('click', () => $('#review-dialog').close());
-  $('#review-dialog').addEventListener('close', () => history.replaceState(null, '', location.pathname));
+  $('#review-dialog').addEventListener('close', () => {
+    document.body.classList.remove('review-open');
+    history.replaceState(null, '', location.pathname);
+  });
   const id = new URLSearchParams(location.hash.replace('#', '')).get('review'); const match = state.chocolates.find(c => c.id === id); if (match) openReview(match);
 }
 init();
