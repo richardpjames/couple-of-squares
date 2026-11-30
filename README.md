@@ -7,18 +7,18 @@ A lightweight, responsive chocolate review and discovery site built with vanilla
 The JSON data is loaded with `fetch`, so serve the site over HTTP rather than opening `index.html` directly:
 
 ```powershell
-python -m http.server 8000 --directory dist
+npx serve docs
 ```
 
-Then visit `http://localhost:8000`.
+Open the local address printed in the terminal, usually `http://localhost:3000`.
 
 ## Add or edit a review
 
-Each review has its own file in `dist/data/chocolates/`. To add a review:
+Each review has its own file in `docs/data/chocolates/`. To add a review:
 
 1. Copy an existing chocolate JSON file and give it a unique, URL-friendly filename.
 2. Update its contents, including a unique URL-friendly `id`.
-3. Add the filename to `dist/data/chocolates/index.json`.
+3. Add the filename to `docs/data/chocolates/index.json`.
 
 It will then automatically appear in search, filters, sorting, catalogue cards and its review view. The manifest is necessary because a static website cannot ask the server to enumerate a directory. Optional values can be omitted or set to `null`.
 
@@ -26,27 +26,31 @@ Flavour names must be one of: `Dairy`, `Caramel`, `Nutty`, `Roasted`, `Earthy`, 
 
 Ratings and unknown product specifications should remain `null` until assessed. Price per 100g is calculated automatically when both `price` and `weight` are present.
 
-## Deploy
+## Deployment
 
-### Netlify
+The website is published through GitHub Pages directly from the `docs` directory on the `main` branch. No build command or custom GitHub Actions workflow is required.
 
-Create a new site from the repository and set the publish directory to `dist`. No build command is required. A `netlify.toml` file is included.
+Configure the repository's Pages settings as follows:
 
-### GitHub Pages
+- **Source:** Deploy from a branch
+- **Branch:** `main`
+- **Folder:** `/docs`
 
-Publish the contents of `dist` from a Pages branch or configure a GitHub Actions workflow to upload `dist` as the Pages artifact. All internal links and assets use relative paths, so the site works below a repository subpath.
+Changes are deployed automatically after they are committed and pushed to `main`. The `docs/.nojekyll` file tells GitHub Pages to serve the static files without Jekyll processing. The custom domain is configured in `docs/CNAME`.
 
 ## Structure
 
-- `dist/index.html` — homepage and catalogue
-- `dist/about.html` — project philosophy
-- `dist/css/styles.css` — responsive visual system
-- `dist/js/flavours.js` — central flavour category definitions
-- `dist/js/wheel.js` — reusable SVG flavour wheel generator
-- `dist/js/app.js` — catalogue loading, filtering, sorting and review views
-- `dist/js/analytics.js` — consent-controlled Google Analytics setup
-- `dist/data/chocolates/index.json` — list of chocolate review files
-- `dist/data/chocolates/*.json` — one review per file
+- `docs/index.html` — homepage and catalogue
+- `docs/about.html` — project philosophy
+- `docs/css/styles.css` — responsive visual system
+- `docs/js/flavours.js` — central flavour category definitions
+- `docs/js/wheel.js` — reusable SVG flavour wheel generator
+- `docs/js/app.js` — catalogue loading, filtering, sorting and review views
+- `docs/js/analytics.js` — consent-controlled Google Analytics setup
+- `docs/data/chocolates/index.json` — list of chocolate review files
+- `docs/data/chocolates/*.json` — one review per file
+- `docs/CNAME` — custom domain used by GitHub Pages
+- `docs/.nojekyll` — disables Jekyll processing
 
 ## Analytics
 
