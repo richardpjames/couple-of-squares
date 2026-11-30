@@ -60,7 +60,16 @@ function openReview(c) {
 function resetAll() { $('#filters').reset(); state.wheel.clear(); renderWheel(); render(); }
 
 async function init() {
-  try { const response = await fetch('data/chocolates.json'); if (!response.ok) throw new Error('Could not load reviews'); state.chocolates = await response.json(); }
+  try {
+    const manifestResponse = await fetch('data/chocolates/index.json');
+    if (!manifestResponse.ok) throw new Error('Could not load review index');
+    const filenames = await manifestResponse.json();
+    state.chocolates = await Promise.all(filenames.map(async filename => {
+      const response = await fetch(`data/chocolates/${filename}`);
+      if (!response.ok) throw new Error(`Could not load review: ${filename}`);
+      return response.json();
+    }));
+  }
   catch (error) { $('#chocolate-list').innerHTML = `<p class="load-error">The chocolate shelf could not be loaded. Please try refreshing the page.</p>`; return; }
   populateControls(); renderWheel(); render();
   $('#filters').addEventListener('input', render); $('#filters').addEventListener('reset', event => { event.preventDefault(); resetAll(); });

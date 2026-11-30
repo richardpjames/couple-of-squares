@@ -1,0 +1,24 @@
+{
+  "id": "tesco-finest-48-dark-milk",
+  "name": "Tesco Finest 48% Dark Milk",
+  "brand": "Tesco",
+  "type": "Dark milk",
+  "cocoaPercentage": 48,
+  "origin": "Côte d'Ivoire",
+  "milkSolids": null,
+  "price": 2.4,
+  "weight": 100,
+  "primaryFlavour": "Dairy",
+  "secondaryFlavour": "Cocoa",
+  "technicalRating": null,
+  "deliciousness": null,
+  "flavours": null,
+  "wouldBuyAgain": true,
+  "review": [
+    "A surprisingly creamy dark milk chocolate with a lovely dairy flavour and straightforward cocoa notes. Despite its higher cocoa percentage, I find it creamier than Cadbury Dairy Milk. It has a satisfying snap and melts beautifully without the slightly slimy mouthfeel I associate with Dairy Milk.",
+    "For a supermarket chocolate chosen largely at random, this is an excellent discovery. Affordable, accessible and something I actively look forward to eating. This is currently my benchmark chocolate."
+  ],
+  "image": null,
+  "productUrl": null,
+  "dateReviewed": null
+}

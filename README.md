@@ -14,7 +14,13 @@ Then visit `http://localhost:8000`.
 
 ## Add or edit a review
 
-All review data lives in `dist/data/chocolates.json`. Add one object to the array and it will automatically appear in search, filters, sorting, catalogue cards and its review view. Use a unique URL-friendly `id`. Optional values can be omitted or set to `null`.
+Each review has its own file in `dist/data/chocolates/`. To add a review:
+
+1. Copy an existing chocolate JSON file and give it a unique, URL-friendly filename.
+2. Update its contents, including a unique URL-friendly `id`.
+3. Add the filename to `dist/data/chocolates/index.json`.
+
+It will then automatically appear in search, filters, sorting, catalogue cards and its review view. The manifest is necessary because a static website cannot ask the server to enumerate a directory. Optional values can be omitted or set to `null`.
 
 Flavour names must be one of: `Dairy`, `Caramel`, `Nutty`, `Roasted`, `Earthy`, `Floral`, `Fruity`, or `Cocoa`. When measured flavour intensity is available, use a `flavours` object with values from 0 to 5. Without it, the wheel displays the primary and secondary flavours as a qualitative profile.
 
@@ -39,7 +45,8 @@ Publish the contents of `dist` from a Pages branch or configure a GitHub Actions
 - `dist/js/wheel.js` — reusable SVG flavour wheel generator
 - `dist/js/app.js` — catalogue loading, filtering, sorting and review views
 - `dist/js/analytics.js` — consent-controlled Google Analytics setup
-- `dist/data/chocolates.json` — single review data source
+- `dist/data/chocolates/index.json` — list of chocolate review files
+- `dist/data/chocolates/*.json` — one review per file
 
 ## Analytics
 
